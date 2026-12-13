@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "5c3efdcd9fe6650591d00722994c2a2c619fb254d311a90c3f82c156df3e4aa2",
       "source": {
-        "revision": "a0d038608b6df71fad9f5d32c652d9baa5ea8fcd",
+        "revision": "986713c31a94deba44fb6816427affac1c3e8405",
         "path": "README.md",
-        "sha256": "76a4383a46c224816b89b22e9cdab20b422091ee5b3b8af14c0a99ede64295c3",
+        "sha256": "ace0a6de3a75249b2ee62440227eea42b2694b2ae9ff8186a75dc80cf665ffb3",
         "authors": [
           "Basil Gordon",
           "Theodore Motzkin"
