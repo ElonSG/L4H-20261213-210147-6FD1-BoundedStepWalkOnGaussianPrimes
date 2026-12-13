@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "an infinite sequence $y_0,y_1,\\ldots$ of pairwise distinct Gaussian primes",
+      "id": "en-injective-prime-sequence",
+      "lean_fragment": "∃ (x : ℕ → GaussianInt) (C : ℤ),\n  Function.Injective x ∧\n    ∀ n, Prime (x n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a single real constant $C>0$ such that\n$$\\lvert y_{n+1}-y_n\\rvert<C \\quad\\text{for every }n\\ge 0.$$",
+      "id": "en-uniform-step-bound",
+      "lean_fragment": "∃ (x : ℕ → GaussianInt) (C : ℤ),\n  Function.Injective x ∧\n    ∀ n, Prime (x n) ∧ (x (n + 1) - x n).norm < C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Gaussian prime is a prime element of the ring of Gaussian integers $\\mathbb{Z}[i]$. Here $\\lvert a+bi\\rvert=\\sqrt{a^2+b^2}$ is the Euclidean modulus.",
+      "id": "en-gaussian-prime-and-modulus",
+      "lean_fragment": "∃ (x : ℕ → GaussianInt) (C : ℤ),\n  Function.Injective x ∧\n    ∀ n, Prime (x n) ∧ (x (n + 1) - x n).norm < C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "由两两互异的高斯素数组成的无限序列 $y_0,y_1,\\ldots$",
+      "id": "zh-injective-prime-sequence",
+      "lean_fragment": "∃ (x : ℕ → GaussianInt) (C : ℤ),\n  Function.Injective x ∧\n    ∀ n, Prime (x n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "以及一个实常数 $C>0$，使得对每个 $n\\ge 0$ 都有\n$$\\lvert y_{n+1}-y_n\\rvert<C.$$",
+      "id": "zh-uniform-step-bound",
+      "lean_fragment": "∃ (x : ℕ → GaussianInt) (C : ℤ),\n  Function.Injective x ∧\n    ∀ n, Prime (x n) ∧ (x (n + 1) - x n).norm < C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "高斯素数指高斯整数环 $\\mathbb{Z}[i]$ 中的素元。这里 $\\lvert a+bi\\rvert=\\sqrt{a^2+b^2}$ 表示欧氏模长。",
+      "id": "zh-gaussian-prime-and-modulus",
+      "lean_fragment": "∃ (x : ℕ → GaussianInt) (C : ℤ),\n  Function.Injective x ∧\n    ∀ n, Prime (x n) ∧ (x (n + 1) - x n).norm < C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-986713c31a94deba44fb6816427affac1c3e8405",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target formalizes existence of the walk as a single proposition, so a proof of its negation answers the original question in full. The published component size bound also controls the length of finite walks with distinct vertices for each fixed step bound.",
+      "credit": "Paul Erdős’s 1977 account credits Basil Gordon and Theodore Motzkin with posing the question. OpenAI’s September 2026 preprint gives the negative answer, and its accompanying Lean formalization also establishes the result.",
+      "motivation": "Can a walker keep visiting new Gaussian primes forever if every jump must stay below the same finite distance? The starting prime can lie anywhere in the Gaussian integer lattice.",
+      "statement": "Does there exist an infinite sequence $y_0,y_1,\\ldots$ of pairwise distinct Gaussian primes and a single real constant $C>0$ such that\n$$\\lvert y_{n+1}-y_n\\rvert<C \\quad\\text{for every }n\\ge 0.$$",
+      "title": "Gaussian Moat Problem"
+    },
+    "zh": {
+      "contribution": "Lean4Human 把这条路径的存在性写成一个命题，证明其否定即可完整回答原问。外部成果还给出连通分量大小的统一上界，从而限制同一步长界下有限互异路径的长度。",
+      "credit": "保罗·埃尔德什在一九七七年的论文中把提问归功于巴兹尔·戈登和西奥多·莫茨金。OpenAI 在二〇二六年九月的预印本中给出否定答案，并附有 Lean 形式化。",
+      "motivation": "如果每一步都必须短于同一个有限距离，能否一直走到新的高斯素数？起点可以是高斯整数格上的任意高斯素数。",
+      "statement": "是否存在一个由两两互异的高斯素数组成的无限序列 $y_0,y_1,\\ldots$，以及一个实常数 $C>0$，使得对每个 $n\\ge 0$ 都有\n$$\\lvert y_{n+1}-y_n\\rvert<C.$$",
+      "title": "高斯素数壕沟问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-210147-6FD1-BoundedStepWalkOnGaussianPrimes",
+  "review_scope": {
+    "boundary_cases": "n = 0 与后续各步受同一个严格上界约束。注入性使相邻项的平方距离至少为 1，故整数 C ≤ 1 没有见证。对于正实数 R，距离刚好等于 R 的一步仍被原题的严格不等式排除。",
+    "correspondence": {
+      "conclusion": "目标 P 断言存在满足全部条件的序列和共同上界。证明 P 给出肯定回答。证明 ¬P 排除所有路径和所有固定有限界，给出否定回答。",
+      "correspondence": "设原题的正实数界为 R，取整数 C = ⌊R²⌋ + 1，便有每一步的整数平方范数小于 C。反向由 n = 0 的不等式先得 C > 0，再取实数界 √C，利用平方根在非负数上的单调性得到原题严格不等式。",
+      "definitions": "GaussianInt 是整数实部与整数虚部组成的高斯整数环。Prime 表示该环的素元。差的 norm 取平方后的欧氏模长，值为整数。",
+      "hypotheses": "序列在全部自然数上定义，任意两个不同下标对应的高斯素数互异。每一项均为素元，并且存在一个共同的有限步长上界。",
+      "reviewer": "site-review-bvX9oAv0ZExnjNBhApDcjcWqn5f4Kk2Tl1qDwgd9Qxw",
+      "scope": "原问是任意起点上的无限互异路径是否存在。OpenAI 定理 1.1 否定完整原问。它还对每个固定距离界给出适用于所有起点的分量大小上界和有限互异路径长度上界。",
+      "source_statement": "埃尔德什《Problems and results on combinatorial number theory III》，Lecture Notes in Mathematics 626（1977），印本第 69 页、PDF 第 27 页，以 “I have to apologize” 开头的段落问：“Does there exist an infinite sequence of distinct Gaussian primes satisfying |yₙ₊₁ − yₙ| < C ?” https://users.renyi.hu/~p_erdos/1977-27.pdf#page=27"
+    },
+    "dependencies": "固定目标仅导入 Mathlib。负向的外部证明可从 OAI.GaussianMoat.fullMain 的第一合取项推导，所需的平方范数与复数距离关系见 norm_square_complex，并使用高斯整数的欧几里得整环结构。 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/LatticeComponents.lean#L110-L124",
+    "domains": "索引 n 属于含 0 的自然数，数列取值于整个高斯整数格。起点由 x(0) 自由取定，也允许坐标轴上的高斯素数。原稿的欧氏距离以正实数作共同上界，Lean 的平方范数以整数作共同上界。",
+    "nonvacuity": "原问题有明确的成败判据。高斯整数环有素元，例如 1 + i，其平方范数为有理素数 2。把该项恒定重复会违反注入性，所以循环和重复走访无法自动满足存在式。",
+    "preparer": "site-publication-986713c31a94deba44fb6816427affac1c3e8405",
+    "reviewer": "site-review-bvX9oAv0ZExnjNBhApDcjcWqn5f4Kk2Tl1qDwgd9Qxw",
+    "source_sha256": "ace0a6de3a75249b2ee62440227eea42b2694b2ae9ff8186a75dc80cf665ffb3",
+    "target_digest": "5c3efdcd9fe6650591d00722994c2a2c619fb254d311a90c3f82c156df3e4aa2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Basil Gordon",
+      "Theodore Motzkin"
+    ],
+    "locator": "Paul Erdős, Problems and results on combinatorial number theory III, printed p. 69 (PDF p. 27), paragraph beginning “I have to apologize”.",
+    "path": "README.md",
+    "prior_credit": "Basil Gordon and Theodore Motzkin posed the problem, as recorded by Paul Erdős. OpenAI’s 26 September 2026 preprint gives a complete negative answer in Theorem 1.1 and a Lean proof of the general result in fullMain.",
+    "revision": "986713c31a94deba44fb6816427affac1c3e8405",
+    "sha256": "ace0a6de3a75249b2ee62440227eea42b2694b2ae9ff8186a75dc80cf665ffb3"
+  },
+  "source_digest": "ace0a6de3a75249b2ee62440227eea42b2694b2ae9ff8186a75dc80cf665ffb3",
+  "sources": {
+    "README.md": {
+      "sha256": "ace0a6de3a75249b2ee62440227eea42b2694b2ae9ff8186a75dc80cf665ffb3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ (x : ℕ → GaussianInt) (C : ℤ),\n  Function.Injective x ∧\n    ∀ n, Prime (x n) ∧ (x (n + 1) - x n).norm < C\n)\n",
+    "state": "preparing",
+    "target_digest": "5c3efdcd9fe6650591d00722994c2a2c619fb254d311a90c3f82c156df3e4aa2"
+  },
+  "target_id": "proposition"
+}

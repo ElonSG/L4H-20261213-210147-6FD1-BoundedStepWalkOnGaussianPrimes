@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "起点 x(0) 必须为素元，之后每一项同样如此。任何不相邻位置的重复也会违反注入性，哪怕所有相邻项都不同。",
+      "clause": "en-injective-prime-sequence",
+      "conclusion": "如果能在固定界下找到这种序列，整个存在命题为真。如果对每条这种序列都能排除固定步长界，便得到原问的否定答案。",
+      "definitions": "GaussianInt 表示高斯整数，Prime 适用于该环的元素。英文 distinct 与 Function.Injective 的含义一致，两个不同下标必须得到不同的高斯整数。",
+      "dependencies": "逐项素性和全局注入性直接使用 Mathlib 的 Prime 和 Function.Injective。原问完整的距离要求与它们共享同一个序列见证。",
+      "hypotheses": "存在见证的同一条序列同时满足注入性、逐项为素元和下一条款的逐步距离界。三个条件都落在同一存在量词的作用域内。",
+      "nonvacuity": "含 0 的自然数索引含任意长的初段，注入性强制整条序列访问无限多个顶点。只构造一段再周期拼接会重复顶点。",
+      "quantifiers": "外层存在量词选一条定义在全部自然数上的序列。Function.Injective 对任意两个下标作全局比较，∀ n 的 Prime 条件涵盖所选序列的每个下标。",
+      "scope_and_credit": "1977 年印本第 69 页明确问及无限个互异 Gaussian primes，并在同段归功于 Gordon 和 Motzkin。冻结英文首句保留这两个条件。 https://users.renyi.hu/~p_erdos/1977-27.pdf#page=27",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 要求从首项到第二项便满足步长条件。若 R² 恰为整数，⌊R²⌋ + 1 仍严格大于 R²，进而保留正向构造的严格性。",
+      "clause": "en-uniform-step-bound",
+      "conclusion": "两向变换始终保留同一条注入高斯素数序列。Lean 中平方范数的严格有界性与英文中欧氏距离的严格有界性具有相同真假。",
+      "definitions": "自然语言用欧氏距离 d，Lean 的整数 norm 为 d²。若自然语言见证的界为 R > 0，取 C = ⌊R²⌋ + 1 即得到整数见证。",
+      "dependencies": "高斯整数映入复数时保留减法，norm_square_complex 把 Lean 的整数平方范数对应到复数模长的平方。实数的整数取整提供严格的整数上界。 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/LatticeComponents.lean#L110-L124",
+      "hypotheses": "反向取 n = 0，平方范数非负且小于 C，故 C > 0。对所有 n 取非负平方根得 d < √C，满足英文正实数上界条件。",
+      "nonvacuity": "每一步距离本身都是有限实数，额外要求一个与 n 无关的共同上界才形成原问。两个环节的换算都只依赖实数界或整数界。",
+      "quantifiers": "实数界由存在量词选择一次，对同一序列的每个 n 都生效。Lean 将整数 C 的存在量词置于 ∀ n 之前，因而禁止上界随步数变化。",
+      "scope_and_credit": "原页使用严格不等号。OpenAI 的 MainEndpoint 对一切实数 D 和逐步距离 ≤ D 的情形成立，所以也排除逐步距离 < √C 的任意此类序列。 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/Model.lean#L23-L34",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "坐标轴上的素元属于定义域，零和单位被素元条件排除。模长在零差时为零，而注入性独立排除了步长为零。",
+      "clause": "en-gaussian-prime-and-modulus",
+      "conclusion": "两个版本在相同格点和相同距离上给出定义。平方范数使 Lean 可以通过整数阈值表达原有的欧氏距离有界性。",
+      "definitions": "GaussianInt 实现整数系数的环 ℤ[i]，差的 norm 是实部和虚部平方之和。英文所定义的 Euclidean modulus 是该整数的非负平方根。",
+      "dependencies": "Mathlib 的 GaussianInt.toComplex_sub 保持减法，GaussianInt.intCast_real_norm 将整数范数转成 Complex.normSq，后者等于复数模长平方。",
+      "hypotheses": "Lean 的 Prime 是相关交换整环中的素元谓词。高斯整数环是欧几里得整环，其中素元与不可约元等价，可对接 OpenAI 使用的 Irreducible。",
+      "nonvacuity": "例如 1 + i 的平方范数为 2，因此它是高斯素元，可出现在序列中。原始定义没有把所有候选顶点排除掉。",
+      "quantifiers": "素性要求适用于序列每一项。对 GaussianInt 中的任意两项取差，平方范数恒等式均可用，同一差的距离是其复数嵌入后的模长。",
+      "scope_and_credit": "预印本第 1 页定义顶点为 ℤ[i] 的不可约元，距离为通常的欧氏距离，并明写了坐标轴上的素数属于覆盖范围。 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/paper.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "起点可以是轴上或轴外的高斯素元，后续点同样。共轭或相伴的素元如果作为环元素不相等，就允许分别出现。",
+      "clause": "zh-injective-prime-sequence",
+      "conclusion": "从下标 0 开始只改变编号方式，原问的无穷项可一一重编。证明 P 将给出符合中文问句的无限高斯素数序列。",
+      "definitions": "中文“两两互异”对应 x(m) = x(n) 蕴含 m = n。高斯素数用 Prime (x n) 表示，且 x 只能取高斯整数值。",
+      "dependencies": "目标利用 Function.Injective 表达全局互异，用 ∀ n, Prime (x n) 表达逐项素性，两项均与Erdős 问题索引中 distinct Gaussian primes 同义。",
+      "hypotheses": "序列无固定起点，x(0) 同时服从素元和全局互异条件。中英文都要求路径的所有项满足素性，而每一步也服从共同上界。",
+      "nonvacuity": "自然数中存在任意多的不同下标，注入性将它们送到同样多的不同顶点。有限集合中的往返路径因此无法成为见证。",
+      "quantifiers": "中文“是否存在”作用于整条无限序列以及共同上界。每一个下标取自然数值，注入性保证对所有不同的下标都得到互异项。",
+      "scope_and_credit": "E952 是 Bloom 的索引编号，原问题和提出者的依据是埃尔德什原页。中文“无限序列”和“两两互异”同时对应原问两项要求。 https://users.renyi.hu/~p_erdos/1977-27.pdf#page=27 https://www.erdosproblems.com/952",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "注入性保证每步在格点间至少走距离 1。中文严格上界 R ≤ 1 时立即无法走出第一步，Lean 正整数界 C = 1 同样不能满足。",
+      "clause": "zh-uniform-step-bound",
+      "conclusion": "OpenAI 全称否证对任意实步长界成立。若目标有见证，逐项取 Prime.irreducible，保留注入性，并将每一步的 d < √C 放宽到 d ≤ √C，即用 fullMain.1 得到矛盾。",
+      "definitions": "目标中的整数阈值以平方距离为单位。以任意正实数 R 作原式阈值可取 ⌊R²⌋ + 1 作 Lean 阈值，反向取 √C 作欧氏距离阈值。",
+      "dependencies": "固定的 MainEndpoint 量化了所有实数 D 和所有自然数指标序列。其所用的范数换算和 GaussianInt 的环嵌入提供从冻结目标到该声明的数学桥接。 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/Model.lean#L23-L34 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/LatticeComponents.lean#L110-L124",
+      "hypotheses": "Lean 的 C 没有独立写正性条件。由于存在至少第一步，norm ≥ 0 与 norm < C 已经推出 C > 0，满足中文条件。",
+      "nonvacuity": "纯距离条件在给定足够大的界时允许实际走步，例如从 1 + i 到 1 − i 的欧氏距离是 2。原问需要把共同界和全局互异维持到任意下标。",
+      "quantifiers": "中文的一个实常数作用于每个 n ≥ 0。Lean 的 ∃ C 在 ∀ n 外层，每个自然数都使用同一个 C，且外层也对序列 x 取存在量词。",
+      "scope_and_credit": "同修订的 prior-solution 明确定位 fullMain 第一个合取项。第二个合取项另有与起点无关的分量及有限互异路径规模界。站内否证状态取决于对当前目标的正式 CI 和回执。 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/Main.lean#L99-L103",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a 或 b 等于 0 仍适用平方和关系，负坐标也按平方参与。只有两个坐标都为 0 时模长为 0，注入性排除这种相邻差。",
+      "clause": "zh-gaussian-prime-and-modulus",
+      "conclusion": "中文的素元和欧氏模长定义与实际目标的 GaussianInt、Prime 和整数 norm 一一对应。两边都考察相邻项的差。",
+      "definitions": "中文假设中的模长等于 √(a²+b²)，Lean 直接对 a²+b² 与整数上界作比较。该式是适用于每个差值的欧氏模长关系。",
+      "dependencies": "所给 KaTeX 渲染的中文假设包含双线体整数环、模长竖线、平方上标及覆盖整个平方和的根号，与管理读回及冻结稿逐字一致。",
+      "hypotheses": "这里只使用高斯整数格上的素元和通常欧氏距离。数学等价性来自该环的欧几里得结构和作为复数的标准嵌入。",
+      "nonvacuity": "例如高斯素元 1 + i 和 1 − i 都符合中文定义。其非零差的 norm 为 4，和中文模长为 2 的平方相同。",
+      "quantifiers": "每个下标处均检验高斯环素性，每个 n 处均对差 x(n+1) − x(n) 求模长。坐标 a 和 b 是所取高斯整数的两个整数坐标。",
+      "scope_and_credit": "Formal Conjectures 的固定声明 Erdos952.erdos_952 正是这个存在式的否定，正文以 sorry 占位。完整外部证明定位到 OpenAI 的 fullMain。OpenAI 仓库固定 LICENSE 为 Apache License 2.0，复制或修改源码时适用其第 4 条的许可证及相关声明保留义务。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/952.lean#L35-L49 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/Main.lean#L99-L103 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/LICENSE",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "073428b18569897507a952142ac732b70a5daa2c921a27b7288fabc136e8708b",
+  "repository": "lean4human/L4H-20261213-210147-6FD1-BoundedStepWalkOnGaussianPrimes",
+  "reviewer_operation": "site-review-bvX9oAv0ZExnjNBhApDcjcWqn5f4Kk2Tl1qDwgd9Qxw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 69 页的原段给出了完整的单一存在性问句，将提问归功于 Gordon 和 Motzkin，写作 “apparently raised by Basil Gordon and Motzkin”，并记载 Motzkin 于 1963 年 11 月告知埃尔德什。1977 年是这条书面来源的年份。段落接着转入归功和另一道关于可测集的问题。原问没有指定起点、轴外限制、预先给定的距离或要求计算最优界。管理修订 4 的数论和素数主题、research-paper、form=open-question 以及 targetRegistration.kind=open-question 符合该来源。引文按同一修订核对。第一条保留原始定位和 origin.sourceYear，第二条把 OpenAI 2026 年 9 月 26 日预印本定理 1.1 登为 written-proof，第三条把固定的 fullMain 登为 prior-solution，第四条用于查找索引编号。定理 1.1 在第 1 页陈述任意固定实数距离界下的统一分量上界，第 3 页第 2 节从定理 1.2 推得该上界，第 8 节第 28 页完成定理 1.2 的证明。固定提交 adc7f1241b42e322a6451854ab7e4b4c146bf78a 的论文、Main.lean、端点定义和 Apache License 2.0 原件已逐字节核对。语言审核使用给定的 KaTeX 0.19.1，以严格错误模式渲染冻结稿和管理详情中相同的 11 处公式，核对了下标、模长、根号及严格和非严格关系符。冻结 Lean 文件的 SHA-256 与审核坐标一致。题仓正式准入及否证仍以站内对应 PR、固定提交、同次运行的必需检查和回执为准。OpenAI 仓的固定登记以 OAI.GaussianMoat.fullMain 为形式化声明。它通过有限筛障碍定理取得两个端点。上游 Comparator 配置列出该声明为检查对象。本次独立审核只作文本核对和数学对照，本站准入与否证回执仍待正式流程产生。 https://users.renyi.hu/~p_erdos/1977-27.pdf#page=27 https://www.erdosproblems.com/952 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/paper.pdf#page=1 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/Main.lean#L99-L103 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/LICENSE",
+  "source_digest": "ace0a6de3a75249b2ee62440227eea42b2694b2ae9ff8186a75dc80cf665ffb3",
+  "target_id": "proposition"
+}

@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5c3efdcd9fe6650591d00722994c2a2c619fb254d311a90c3f82c156df3e4aa2",
-      "source": {
-        "revision": "986713c31a94deba44fb6816427affac1c3e8405",
-        "path": "README.md",
-        "sha256": "ace0a6de3a75249b2ee62440227eea42b2694b2ae9ff8186a75dc80cf665ffb3",
-        "authors": [
-          "Basil Gordon",
-          "Theodore Motzkin"
-        ],
-        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, printed p. 69 (PDF p. 27), paragraph beginning “I have to apologize”.",
-        "prior_credit": "Basil Gordon and Theodore Motzkin posed the problem, as recorded by Paul Erdős. OpenAI’s 26 September 2026 preprint gives a complete negative answer in Theorem 1.1 and a Lean proof of the general result in fullMain."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an infinite sequence $y_0,y_1,\\ldots$ of pairwise distinct Gaussian primes and a single real constant $C>0$ such that\n$$\\lvert y_{n+1}-y_n\\rvert<C \\quad\\text{for every }n\\ge 0.$$",
@@ -36,7 +23,44 @@
           "title": "高斯素数壕沟问题",
           "value": "这个命题把步长上界与起点一并纳入量词，使证明或否证可以直接回答是否能沿互异高斯素数走出一条无限路径。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 0 与后续各步受同一个严格上界约束。注入性使相邻项的平方距离至少为 1，故整数 C ≤ 1 没有见证。对于正实数 R，距离刚好等于 R 的一步仍被原题的严格不等式排除。",
+        "correspondence": {
+          "conclusion": "目标 P 断言存在满足全部条件的序列和共同上界。证明 P 给出肯定回答。证明 ¬P 排除所有路径和所有固定有限界，给出否定回答。",
+          "correspondence": "设原题的正实数界为 R，取整数 C = ⌊R²⌋ + 1，便有每一步的整数平方范数小于 C。反向由 n = 0 的不等式先得 C > 0，再取实数界 √C，利用平方根在非负数上的单调性得到原题严格不等式。",
+          "definitions": "GaussianInt 是整数实部与整数虚部组成的高斯整数环。Prime 表示该环的素元。差的 norm 取平方后的欧氏模长，值为整数。",
+          "hypotheses": "序列在全部自然数上定义，任意两个不同下标对应的高斯素数互异。每一项均为素元，并且存在一个共同的有限步长上界。",
+          "reviewer": "site-review-bvX9oAv0ZExnjNBhApDcjcWqn5f4Kk2Tl1qDwgd9Qxw",
+          "scope": "原问是任意起点上的无限互异路径是否存在。OpenAI 定理 1.1 否定完整原问。它还对每个固定距离界给出适用于所有起点的分量大小上界和有限互异路径长度上界。",
+          "source_statement": "埃尔德什《Problems and results on combinatorial number theory III》，Lecture Notes in Mathematics 626（1977），印本第 69 页、PDF 第 27 页，以 “I have to apologize” 开头的段落问：“Does there exist an infinite sequence of distinct Gaussian primes satisfying |yₙ₊₁ − yₙ| < C ?” https://users.renyi.hu/~p_erdos/1977-27.pdf#page=27"
+        },
+        "dependencies": "固定目标仅导入 Mathlib。负向的外部证明可从 OAI.GaussianMoat.fullMain 的第一合取项推导，所需的平方范数与复数距离关系见 norm_square_complex，并使用高斯整数的欧几里得整环结构。 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/GaussianMoat/LatticeComponents.lean#L110-L124",
+        "domains": "索引 n 属于含 0 的自然数，数列取值于整个高斯整数格。起点由 x(0) 自由取定，也允许坐标轴上的高斯素数。原稿的欧氏距离以正实数作共同上界，Lean 的平方范数以整数作共同上界。",
+        "evidence": {
+          "audit_sha256": "928a0221ed9ce01c6ca00198d1fc6eb69e62ad07b0558f1f62d7a46cfcebb800",
+          "owner_pull_request": 1,
+          "proposal_sha256": "073428b18569897507a952142ac732b70a5daa2c921a27b7288fabc136e8708b"
+        },
+        "nonvacuity": "原问题有明确的成败判据。高斯整数环有素元，例如 1 + i，其平方范数为有理素数 2。把该项恒定重复会违反注入性，所以循环和重复走访无法自动满足存在式。",
+        "preparer": "site-publication-986713c31a94deba44fb6816427affac1c3e8405",
+        "reviewer": "site-review-bvX9oAv0ZExnjNBhApDcjcWqn5f4Kk2Tl1qDwgd9Qxw",
+        "source_sha256": "ace0a6de3a75249b2ee62440227eea42b2694b2ae9ff8186a75dc80cf665ffb3",
+        "target_digest": "5c3efdcd9fe6650591d00722994c2a2c619fb254d311a90c3f82c156df3e4aa2"
+      },
+      "source": {
+        "authors": [
+          "Basil Gordon",
+          "Theodore Motzkin"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, printed p. 69 (PDF p. 27), paragraph beginning “I have to apologize”.",
+        "path": "README.md",
+        "prior_credit": "Basil Gordon and Theodore Motzkin posed the problem, as recorded by Paul Erdős. OpenAI’s 26 September 2026 preprint gives a complete negative answer in Theorem 1.1 and a Lean proof of the general result in fullMain.",
+        "revision": "986713c31a94deba44fb6816427affac1c3e8405",
+        "sha256": "ace0a6de3a75249b2ee62440227eea42b2694b2ae9ff8186a75dc80cf665ffb3"
+      },
+      "state": "ready",
+      "target_digest": "5c3efdcd9fe6650591d00722994c2a2c619fb254d311a90c3f82c156df3e4aa2"
     }
   }
 }
